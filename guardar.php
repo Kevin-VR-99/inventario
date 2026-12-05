@@ -14,6 +14,23 @@ function escribirLog(string $mensaje): void
     }
 }
 
+// Traza: escribe una etapa con el identificador de la solicitud
+// y los milisegundos transcurridos desde el inicio.
+function registrarEtapa(
+    string $id,
+    string $etapa,
+    float $inicio
+): void {
+    $tiempoMs = round((microtime(true) - $inicio) * 1000, 2);
+    $mensaje = date('c')
+        . " | solicitud=$id"
+        . " | etapa=$etapa"
+        . " | transcurrido_ms=$tiempoMs"
+        . PHP_EOL;
+
+    escribirLog($mensaje);
+}
+
 require_once __DIR__ . '/config/conexion.php';
 require_once __DIR__ . '/validaciones.php';
 
@@ -22,6 +39,9 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
+registrarEtapa($idSolicitud, 'recepcion', $inicioSolicitud);
+
+// Obtener los datos del formulario
 $nombre   = trim($_POST['nombre'] ?? '');
 $cantidad = $_POST['cantidad'] ?? '';
 
@@ -48,15 +68,22 @@ if ($error !== null) {
     exit;
 }
 
+registrarEtapa($idSolicitud, 'validacion_correcta', $inicioSolicitud);
+
+// Guardar en la base de datos
 $sentencia = $conexion->prepare(
     'INSERT INTO productos (nombre, cantidad)
      VALUES (:nombre, :cantidad)'
 );
 
+registrarEtapa($idSolicitud, 'inicio_insercion', $inicioSolicitud);
+
 $sentencia->execute([
     'nombre'   => $nombre,
     'cantidad' => (int) $cantidad,
 ]);
+
+registrarEtapa($idSolicitud, 'fin_insercion', $inicioSolicitud);
 
 $mensaje = date('c')
     . " | INFO | solicitud=$idSolicitud"
@@ -64,6 +91,8 @@ $mensaje = date('c')
     . PHP_EOL;
 
 escribirLog($mensaje);
+
+registrarEtapa($idSolicitud, 'envio_redireccion', $inicioSolicitud);
 
 header('Location: index.php?estado=guardado');
 exit;
