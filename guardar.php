@@ -1,4 +1,7 @@
 <?php
+$idSolicitud = bin2hex(random_bytes(8));
+$inicioSolicitud = microtime(true);
+
 // Archivo de registros, fuera de htdocs para que no se pueda abrir desde el navegador.
 const ARCHIVO_LOG = 'C:/xampp80/inventario-logs/eventos.log';
 
@@ -35,7 +38,8 @@ if ($error !== null) {
         : $error;
 
     $mensaje = date('c')
-        . " | WARNING | Registro rechazado: $motivo"
+        . " | WARNING | solicitud=$idSolicitud"
+        . " | Registro rechazado: $motivo"
         . PHP_EOL;
 
     escribirLog($mensaje);
@@ -55,7 +59,8 @@ $sentencia->execute([
 ]);
 
 $mensaje = date('c')
-    . " | INFO | Producto registrado correctamente"
+    . " | INFO | solicitud=$idSolicitud"
+    . " | Producto registrado correctamente"
     . PHP_EOL;
 
 escribirLog($mensaje);
