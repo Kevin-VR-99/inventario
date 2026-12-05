@@ -34,7 +34,7 @@ $estado = $_GET['estado'] ?? '';
     <div class="contenido-encabezado">
         <p class="etiqueta">GPDS</p>
         <h1>INVENTARIO</h1>
-        <p>Registro y consulta de productos</p>
+        <p>Registro y consulta de productos · Publicado con despliegue automático</p>
     </div>
 </header>
 
