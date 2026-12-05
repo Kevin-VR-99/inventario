@@ -30,6 +30,16 @@ if ($error === null) {
 }
 
 if ($error !== null) {
+    $motivo = $error === 'cantidad_invalida'
+        ? 'cantidad invalida'
+        : $error;
+
+    $mensaje = date('c')
+        . " | WARNING | Registro rechazado: $motivo"
+        . PHP_EOL;
+
+    escribirLog($mensaje);
+
     header('Location: index.php?estado=' . $error);
     exit;
 }
