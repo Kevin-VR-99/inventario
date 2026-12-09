@@ -1,7 +1,9 @@
 ### Sistema Inventario ###
 
 # ¿Qué hace el proyecto?
-Es un sistema de registro y consulta de productos. En este se pueden registrar el nombre y cantidad de los productos y se muestran el ID, nombre, cantidad, fecha y hora de los produtcos registrados
+Es un sistema de registro y consulta de productos. En este se pueden registrar el nombre, la marca y la cantidad de los productos y se muestran el ID, nombre, marca, cantidad, fecha y hora de los produtcos registrados.
+
+Si la base de datos ya existía antes de agregar la marca, se ejecuta una sola vez el script 'agregar_marca.sql' (los productos anteriores quedan con la marca 'Sin marca').
 
 # ¿Qué tecnologías utiliza?
 - PHP 8.2
