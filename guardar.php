@@ -43,19 +43,23 @@ registrarEtapa($idSolicitud, 'recepcion', $inicioSolicitud);
 
 // Obtener los datos del formulario
 $nombre   = trim($_POST['nombre'] ?? '');
+$marca    = trim($_POST['marca'] ?? '');
 $cantidad = $_POST['cantidad'] ?? '';
 
-// Validamos en orden: primero nombre, luego cantidad.
+// Validamos en orden: primero nombre, luego marca y al final cantidad.
 $error = validarNombre($nombre);
+
+if ($error === null) {
+    $error = validarMarca($marca);
+}
 
 if ($error === null) {
     $error = validarCantidad($cantidad);
 }
 
 if ($error !== null) {
-    $motivo = $error === 'cantidad_invalida'
-        ? 'cantidad invalida'
-        : $error;
+    // cantidad_invalida -> "cantidad invalida", marca_larga -> "marca larga"
+    $motivo = str_replace('_', ' ', $error);
 
     $mensaje = date('c')
         . " | WARNING | solicitud=$idSolicitud"
@@ -72,14 +76,15 @@ registrarEtapa($idSolicitud, 'validacion_correcta', $inicioSolicitud);
 
 // Guardar en la base de datos
 $sentencia = $conexion->prepare(
-    'INSERT INTO productos (nombre, cantidad)
-     VALUES (:nombre, :cantidad)'
+    'INSERT INTO productos (nombre, marca, cantidad)
+     VALUES (:nombre, :marca, :cantidad)'
 );
 
 registrarEtapa($idSolicitud, 'inicio_insercion', $inicioSolicitud);
 
 $sentencia->execute([
     'nombre'   => $nombre,
+    'marca'    => $marca,
     'cantidad' => (int) $cantidad,
 ]);
 

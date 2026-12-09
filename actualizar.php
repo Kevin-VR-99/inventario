@@ -10,6 +10,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 $id       = filter_var($_POST['id'] ?? '', FILTER_VALIDATE_INT);
 $nombre   = trim($_POST['nombre'] ?? '');
+$marca    = trim($_POST['marca'] ?? '');
 $cantidad = $_POST['cantidad'] ?? '';
 
 // Validar el ID
@@ -18,8 +19,12 @@ if ($id === false || $id < 1) {
     exit;
 }
 
-// Validar nombre y cantidad con las mismas funciones que usa guardar.php
+// Validar nombre, marca y cantidad con las mismas funciones que usa guardar.php
 $error = validarNombre($nombre);
+
+if ($error === null) {
+    $error = validarMarca($marca);
+}
 
 if ($error === null) {
     $error = validarCantidad($cantidad);
@@ -42,12 +47,13 @@ if (!$consulta->fetch()) {
 // Actualizar
 $sentencia = $conexion->prepare(
     'UPDATE productos
-     SET nombre = :nombre, cantidad = :cantidad
+     SET nombre = :nombre, marca = :marca, cantidad = :cantidad
      WHERE id = :id'
 );
 
 $sentencia->execute([
     'nombre'   => $nombre,
+    'marca'    => $marca,
     'cantidad' => (int) $cantidad,
     'id'       => $id,
 ]);

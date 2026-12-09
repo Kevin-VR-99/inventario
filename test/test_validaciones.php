@@ -15,6 +15,13 @@ $casos = [
     [ "cantidad no numérica: abc", "abc", 'cantidad', 'cantidad_invalida' ],
     [ "cantidad cero", 0, 'cantidad', 'cantidad_invalida' ],
     [ "cantidad negativa: -5", -5, 'cantidad', 'cantidad_invalida' ],
+
+    //Pruebas para validarMarca
+    [ "marca válida: Nestlé", "Nestlé", 'marca', null ],
+    [ "marca vacía", "", 'marca', 'incompleto' ],
+    [ "marca con solo espacios", "   ", 'marca', 'incompleto' ],
+    [ "marca en el límite: 40 caracteres", str_repeat("a", 40), 'marca', null ],
+    [ "marca demasiado larga: 41 caracteres", str_repeat("a", 41), 'marca', 'marca_larga' ],
 ];
 
 $correctas = 0;
@@ -22,13 +29,11 @@ $fallidas = 0;
 
 foreach ($casos as [$descripcion, $entrada, $tipo, $esperado]) {
 
-    $obtenido = validarNombre($entrada);
-
-if ($tipo === 'nombre') {
-        $obtenido = validarNombre($entrada);
-    } else {
-        $obtenido = validarCantidad($entrada);
-    }
+    $obtenido = match ($tipo) {
+        'nombre' => validarNombre($entrada),
+        'marca'  => validarMarca($entrada),
+        default  => validarCantidad($entrada),
+    };
 
     if ($obtenido === $esperado) {
         echo "Prueba exitosa: $descripcion\n";

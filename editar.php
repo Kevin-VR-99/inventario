@@ -10,7 +10,7 @@ if ($id === false || $id < 1) {
 }
 
 $consulta = $conexion->prepare(
-    'SELECT id, nombre, cantidad
+    'SELECT id, nombre, marca, cantidad
      FROM productos
      WHERE id = :id'
 );
@@ -50,7 +50,7 @@ $estado = $_GET['estado'] ?? '';
         <section class="tarjeta formulario">
             <h2>Editar producto #<?php echo (int) $producto['id']; ?></h2>
             <p class="descripcion">
-                Modifique el nombre o la cantidad y presione guardar.
+                Modifique el nombre, la marca o la cantidad y presione guardar.
             </p>
             <?php if ($estado === 'nombre_corto'): ?>
                 <div class="mensaje error">El nombre debe tener más de 3 caracteres.</div>
@@ -61,6 +61,10 @@ $estado = $_GET['estado'] ?? '';
 
             <?php if ($estado === 'nombre_largo'): ?>
                 <div class="mensaje error">El nombre no puede tener más de 60 caracteres.</div>
+            <?php endif; ?>
+
+            <?php if ($estado === 'marca_larga'): ?>
+                <div class="mensaje error">La marca no puede tener más de 40 caracteres.</div>
             <?php endif; ?>
 
             <?php if ($estado === 'cantidad_invalida'): ?>
@@ -79,6 +83,12 @@ $estado = $_GET['estado'] ?? '';
                     <label for="nombre">Nombre del producto</label>
                     <input type="text" id="nombre" name="nombre" maxlength="60"
                         value="<?php echo htmlspecialchars($producto['nombre']); ?>" required>
+                </div>
+
+                <div class="campo">
+                    <label for="marca">Marca</label>
+                    <input type="text" id="marca" name="marca" maxlength="40"
+                        value="<?php echo htmlspecialchars($producto['marca']); ?>" required>
                 </div>
 
                 <div class="campo">

@@ -7,6 +7,7 @@ $consulta = $conexion->query(
     'SELECT
         id,
         nombre,
+        marca,
         cantidad,
         estado,
         fecharegistro
@@ -43,7 +44,7 @@ $estado = $_GET['estado'] ?? '';
     <section class="tarjeta formulario">
         <h2>Registrar producto</h2>
         <p class="descripcion">
-            Escriba el nombre del producto y su cantidad.
+            Escriba el nombre del producto, su marca y su cantidad.
         </p>
 
         <?php if ($estado === 'guardado'): ?>
@@ -74,6 +75,10 @@ $estado = $_GET['estado'] ?? '';
             <div class="mensaje error">El nombre debe tener más de 3 caracteres.</div>
         <?php endif; ?>
 
+        <?php if ($estado === 'marca_larga'): ?>
+            <div class="mensaje error">La marca no puede tener más de 40 caracteres.</div>
+        <?php endif; ?>
+
         <?php if ($estado === 'cambio_invalido'): ?>
             <div class="mensaje error">No se pudo actualizar el estado.</div>
         <?php endif; ?>
@@ -89,6 +94,18 @@ $estado = $_GET['estado'] ?? '';
 
                     maxlength="60"
                     placeholder="Ejemplo: Café"
+                    required
+                >
+            </div>
+
+            <div class="campo">
+                <label for="marca">Marca</label>
+                <input
+                    type="text"
+                    id="marca"
+                    name="marca"
+                    maxlength="40"
+                    placeholder="Ejemplo: Nescafé"
                     required
                 >
             </div>
@@ -126,6 +143,7 @@ $estado = $_GET['estado'] ?? '';
                     <tr>
                         <th>ID</th>
                         <th>Producto</th>
+                        <th>Marca</th>
                         <th>Cantidad</th>
                         <th>Estado</th>
                         <th>Fecha</th>
@@ -137,7 +155,7 @@ $estado = $_GET['estado'] ?? '';
 
                     <?php if (count($productos) === 0): ?>
                         <tr>
-                            <td colspan="6" class="sin-registros">
+                            <td colspan="7" class="sin-registros">
                                 No hay productos registrados.
                             </td>
                         </tr>
@@ -150,6 +168,10 @@ $estado = $_GET['estado'] ?? '';
 
                             <td>
                                 <?php echo htmlspecialchars($producto['nombre']); ?>
+                            </td>
+
+                            <td>
+                                <?php echo htmlspecialchars($producto['marca']); ?>
                             </td>
 
                             <td><?php echo $producto['cantidad']; ?></td>

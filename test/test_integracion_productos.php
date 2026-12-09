@@ -6,21 +6,23 @@ try {
     echo "Conectado: Se conectó a la base inventarioPruebas." . PHP_EOL;
     $conexion->beginTransaction();
     $nombre = 'Prueba';
+    $marca = 'Marca de prueba';
     $cantidad = 5;
     $consulta = $conexion->prepare(
-        'INSERT INTO productos (nombre, cantidad)
-         VALUES (:nombre, :cantidad)'
+        'INSERT INTO productos (nombre, marca, cantidad)
+         VALUES (:nombre, :marca, :cantidad)'
     );
     $consulta->execute([
         'nombre' => $nombre,
+        'marca' => $marca,
         'cantidad' => $cantidad
     ]);
     $id = $conexion->lastInsertId();
     echo "Correcto: inserción realizada. ID: $id" . PHP_EOL;
-    
-    
+
+
     $consulta = $conexion->prepare(
-    'SELECT nombre, cantidad
+    'SELECT nombre, marca, cantidad
      FROM productos
      WHERE id = :id'
     );
@@ -31,9 +33,10 @@ try {
     if (
         $producto !== false
         && $producto['nombre'] === $nombre
+        && $producto['marca'] === $marca
         && (int) $producto['cantidad'] === $cantidad
     ) {
-    echo "CORRECTO: nombre y cantidad coinciden." . PHP_EOL;
+    echo "CORRECTO: nombre, marca y cantidad coinciden." . PHP_EOL;
     } else {
         echo "ERROR: producto no encontrado o datos diferentes."
             . PHP_EOL;
